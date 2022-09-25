@@ -59,7 +59,7 @@ React.portal의 로직과 비슷한 형식 구현하고 있다.
 #### 해결방안
 createSlice에서 정의하는 initialState에 error 속성을 추가했다.  
 이로써,
-react 앱에서 useSelector를 통해 initialState의 error 속성에 접근할 수 있고,
+react 앱에서 useSelector를 통해 initialState의 error 속성에 접근할 수 있고,  
 이를 useEffect에 넣어서 error의 값이 변할 때,  
 error 값의 여부에 따라 분기처리하여,  
 다양한 모달, 다이얼로그를 보여주는 action을 dispatch가 가능하게 되었다.
