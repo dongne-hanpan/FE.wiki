@@ -30,9 +30,14 @@ export const postWithCookie = async(url, payload, access) => {
   }
 };
 `
-Axios 공식문서를 참고,
-통신 요청을 try, catch 문 안에서 사용,
-다양한 에러상황에 대비하여
+
+### 코드 설명
+통신 요청을 try, catch 문 안에서 사용하였고,
+다양한 에러상황에 대비
+상태코드가 200번대가 아닌 에러 응답을 받을 경우 -  e.response,
+통신 자체에 문제가 생길 경우 - e.request
+이외에 예상하지 못하는 에러의 경우 - console.error
+
 
 ## 에러 핸들링 중 맞이한 문제
 ### 문제 1. 백엔드 응답에서 http status code 미사용
