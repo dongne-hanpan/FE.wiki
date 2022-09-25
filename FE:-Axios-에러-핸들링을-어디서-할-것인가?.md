@@ -44,7 +44,7 @@ string 형식의 에러메시지에 따라 분기처리를 하다가
 response.data에 status code와 message 데이터 필드를 가진 object 형식으로 보내달라고  
 백엔드 팀에 요청했다.
 
-### 문제 3. 
+### 문제 3. redux의 순수함수 속성에 의해 status 코드에 따라 다른 Slice의 action dipatch 불가
 
 2번의 요청대로 백엔드에서  
 response.data에 status code와 message 데이터 필드를 가진 object 형식으로 보내주었다.  
@@ -55,6 +55,18 @@ status code에 따른 분기처리를 통해 에러핸들링이 가능했다.
 React.portal의 로직과 비슷한 형식 구현하고 있다.  
 하지만 Slice 내부에서는 순수함수의 형식을 지켜야하기 때문에,  
 다른 Slice에 존재하는 모달이나 다이얼로그를 보여주는 action을 dispatch 할 수 없는 문제를 마주했다.  
+
+#### 해결방안
+createSlice에서 정의하는 initialState에 error 속성을 추가했다.  
+이로써,
+react 앱에서 useSelector를 통해 initialState의 error 속성에 접근할 수 있고,
+이를 useEffect에 넣어서 error의 값이 변할 때,  
+error 값의 여부에 따라 분기처리하여,  
+다양한 모달, 다이얼로그를 보여주는 action을 dispatch가 가능하게 되었다.
+
+<최종 이미지 -1 userSlice>
+<최종 이미지 -2 login component>
+
 
 
 
