@@ -1,4 +1,4 @@
-# Axios 에러 핸들링을 어디서 할 것인가?
+# ❓ Axios 에러 핸들링을 어디서 할 것인가 ❓
 
 ## 👀 프로젝트 상황
 redux toolkit의 createAsyncThunk 메소드에서 Axios를 이용해 통신을 시도한다.
