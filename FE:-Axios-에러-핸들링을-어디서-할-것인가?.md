@@ -3,12 +3,12 @@
 ## 👀 프로젝트 상황
 redux toolkit의 createAsyncThunk 메소드에서 Axios를 이용해 통신을 시도한다.
 
-### axios 코드 예시
+### 💻 axios 코드 예시
 
 <axios 예시코드 이미지>
 
 
-### 코드 설명
+### 📄 코드 설명
 통신 요청을 try, catch 문 안에서 사용하였고,  
 다양한 에러상황에 대비하여 catch문을 작성했다.  
 - 상태코드가 200번대가 아닌 에러 응답을 받을 경우 -  e.response,  
