@@ -64,10 +64,21 @@ react 앱에서 useSelector를 통해 initialState의 error 속성에 접근할 
 error 값의 여부에 따라 분기처리하여,  
 다양한 모달, 다이얼로그를 보여주는 action을 dispatch가 가능하게 되었다.
 
-<최종 이미지 -1 userSlice>
-<최종 이미지 -2 login component>
+<최종 이미지 -1 userSlice>  
+<최종 이미지 -2 login component>  
 
 
+### 문제 4. 어느 함수에서 발생한 error인지 구분 불가
+하나의 Slice에 관심사가 같은 다양한 통신을 담당하는 함수가 존재한다.  
+예를 들어, 본 프로젝트의 userSlice에는 signup, login, refresh 등의 함수가 있다.  
+그러나 현재의 에러 핸들링으로는 initialState에 있는 error 속성의 에러가 어느 함수에서 발생한 에러인지 구분할 수 없다.  
 
+#### 문제 해결
+통신 완료 후 백엔드에서 받은 에러 객체를 error 속성에 그대로 넣지 않고,  
+에러 객체에 action 이름을 값으로 가진 errorType 속성을 추가하여  
+어떤 함수에서 발생한 명시한다.  
+에러 핸들링 시,  
+errorType을 통해 어떤 함수에서 발생한 에러인지 확인할 수 있고  
+그에 따른 처리가 가능하다
 
 
