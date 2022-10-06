@@ -50,7 +50,7 @@ Browser compatibility?
   이미지 크기를 최적화를 시킨 png 파일을 webp 파일로 변환  
   평균 3000 byte 에서 2000 byte로 압축  
 
-📄📄📄 lighthouse - 로컬 측정 기록 - 🚫악화🚫  
+## 📄📄📄 lighthouse - 로컬 측정 기록 - 🚫악화🚫  
   Performance: 98 => 91점  
 
   LCP (Largest Contentful Paint): 1.1s => 1.2s  
@@ -77,11 +77,12 @@ mdn:
 script 태그의 async와 defer  
     공통점:  
       - 스크립트를 다운로드 하는 동안 문서 렌더링이 중단되지 않는다.  
-    차이점:  
-      - async는 다운로드 시에는 중단되지 않지만, 스크립트를 실행하는 동안에는 HTML 파싱을 멈춘다
-      - defer는 HTML 파싱이 전부 끝난 후에 스크립트를 실행한다.
 
-조치: 
+    차이점:  
+      - async는 다운로드 시에는 중단되지 않지만, 스크립트를 실행하는 동안에는 HTML 파싱을 멈춘다  
+      - defer는 HTML 파싱이 전부 끝난 후에 스크립트를 실행한다.  
+
+조치:  
     현 서비스에서 script로 가져오는 것은 네이버 지도 api, fontawesome 이다.  
     모두 첫 페인트 시에 사용되지 않고 사용자의 interaction 이후에 나타나는 부분이다.  
     따라서 로드시에도 멈추지 않고, 전부 페인트 되었을 때 실행시키는 defer를 사용하는 것이 합리적이다.  
