@@ -1,4 +1,4 @@
-# 성능개선
+# Lighthouse 성능개선
 ## 📄📄📄 기록_1
   Performance: 81 점 | Accessibility: 96 점 | Best Practices: 67 점 | SEO: 100 점
 
@@ -177,7 +177,98 @@ JS 파일을 축소하면 파일 크기와 스크립트 구문 분석 시간을 
  
   인터넷이 느린 환경에서 접속하는 유저의 UX를 위해 넣어주기
   
+# Profiler를 이용한 React 렌더링 최적화
 
+## IndexPage: 2.9ms 
+  1. state: sports, hoverSports  
+
+  2. 현 상황  
+    state가 바뀔 때마다  
+    SportsName만 리렌더링 되면 되는데,  
+    전체 컴포넌트가 리렌더링된다.  
+    ReuseBtn과 SportsComp는 리렌더링 될 필요 없다.  
+
+ ### ✅ 조치 1  
+    조치 내용: ReuseBtn 메모이제이션
+    조치 효과: 
+      state가 변경되어 리렌더링 될 때마다 0.3ms를 소비했던
+      ReuseBtn 리렌더링 일어나지 않음
+ ### ✅ 조치 2
+    조치 내용: SportsComp에서 SportsImgBox 컴포넌트 분리 후 메모이제이션
+    조치 효과: 
+      state가 변경되어 리렌더링 될 때마다 2.0ms를 소비했던
+      SportsImgBox 리렌더링 일어나지 않음
+
+ ### 📄 최종: 2.9ms => 0.6ms (평균)
+
+## Signup: 4ms
+  1. state: 유효성 검사를 위한 6개의 state
+  2. 함수:
+    - 유효성 검사를 위한 3개의 함수
+    - 중복체크 2개
+    - 로그인으로 이동하는 함수 1개
+    - 회원가입 로직 1개
+
+  3. 현 상황 진단  
+    input에 타이핑을 제외하고,  
+    모든 유저 인터렉션에서, 전체 컴포넌트 리렌더링 발생  
+    Atomic Design system을 적용해서  
+    ReuseTitle, ReuseTitleBox, SwitchLoginSignup 컴포넌트 분리, 메모이제이션이 필요해보이고,  
+    ReuseInput의 메모이제이션  
+
+ ### ✅ 조치 1
+    조치 내용: SwitchToLogin 컴포넌트 분리 후 메모이제이션  
+    조치 효과: 0.3ms  
+ ### ✅ 조치 2
+    조치 내용: InputTitle 컴포넌트 분리, Reuse로 변환, 메모이제이션  
+    조치 효과: 0.3ms * 3개  
+ ### ✅ 조치 3
+    조치 내용: Atomic Design 패턴을 적용,  
+            분리된 InputTitle + ReuseBtn => ReuseTitleBox 생성, 메모이제이션  
+    조치 효과: 0.4ms * 3개  
+ ### ✅ 조치 4
+    조치 내용: ReuseInput 메모이제이션  
+    조치 효과: 0.2ms * 3  
+ ### ✅ 조치 5
+    조치 내용: 의존성이 없는 유효성검사 함수 3개 useCallback 대신 파일분리  
+    조치 효과: 0.1ms or 거의 없음  
+ ### ❓ 조치 x
+    ReuseBtn에 주입되는 doSignup 함수를 useCallback으로 메모이제이션 가능한가?  
+      가능하긴 하지만,  
+      선언된 모든 state값을 dependency Array에 주입해야하기 때문에,  
+      메모이제이션을 해도 매번 재선언 된다.  
+      따라서 조치를 하지 않기로 결정  
+
+ ### 📄 최종: 4ms => 0.7ms (평균)
+
+## Login
+### ✅ 간편조치
+  DialTemplate이나 modalTemplate을 건드리지 않는 이상  
+  해당 컴포넌트 내에서 리렌더가 일어날 경우는 없다.  
+  카카오 소셜로그인 함수만 받아오지 말고,  
+  버튼 컴포넌트로 분리, 메모이제이션 후 import 시키고,  
+  Signup에서 만든 Reuse 컴포넌트로 대체하는 것으로 마무리  
+
+## MatchWirte: 3.0ms
+  1. state:  
+    whenErr, intakeErr, place  
+  2. 함수: 
+    preventKeyDown,  
+    selectChangeHandler,  
+    makeMatch,  
+    thisRegionBowling,  
+
+ ### ✅ 조치 1
+    조치 내용: ReuseTitleBox로 InputTitleBox 대체
+    조치 효과: 0.4ms
+ ### ✅ 조치 2 
+    조치 내용: ReuseTextarea 메모이제이션
+    조치 효과: 0.2ms
+ ### ✅ 조치 3
+    조치 내용: MapNaver 메모이제이션
+    조치 효과: 0.1ms
+  
+ ### 📄 3.0ms => 1.2ms
 
 # 리펙토링
 ## ✅  리펙토링 준비
