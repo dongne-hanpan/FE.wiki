@@ -268,7 +268,70 @@ JS 파일을 축소하면 파일 크기와 스크립트 구문 분석 시간을 
     조치 내용: MapNaver 메모이제이션
     조치 효과: 0.1ms
   
- ### 📄 3.0ms => 1.2ms
+ ### 📄 최종: 3.0ms => 1.2ms(평균)
+
+## Header: 2.3ms
+  
+ ### ✅ 조치 1
+    조치 내용: ReuseWeather 메모이제이션
+    조치 효과: 0.3ms
+ ### ✅ 조치 2
+    조치 내용: HeaderLogo 컴포넌트 분리 후 메모이제이션
+    조치 효과: 0.3ms
+ ### ✅ 조치 3
+    조치 내용: Sse 메모이제이션
+    조치 효과: 0.2ms
+ ### ✅ 조치 3
+    조치 내용: ReuseProfile, ReuseBadge, MyReservedCnt 메모이제이션
+    조치 효과: 0.2ms
+ ### ✅ 조치 4
+    조치 내용: getMyLocation 컴포넌트 분리
+    조치 효과: 0.2ms
+ ### ✅ 조치 5
+    조치 내용: GreetMsg 컴포넌트 분리 및 메모이제이션
+    조치 효과: 0.2ms
+
+ ### 📄 최종: 2.3ms => 1.1ms (평균)
+
+## myPage 5.5ms
+ ### ✅ 조치 1
+    조치 내용: ReuseVerticalBtns를 UserBtns 대체
+    조치 효과: 0.5ms
+ ### ✅ 조치 2
+    조치 내용: ReuseRank 분리 후 RankArticle 대체
+    조치 효과: 1.1ms
+ ### ✅ 조치 3
+    조치 내용: ReuseProfile + ReuseVerticalBtns + ReuseRank
+            => MyPageHead 컴포넌트 분리 후 메모이제이션
+    조치 효과: 1.0ms
+ ### ✅ 조치 4 🎉
+    조치 내용: ToggleBtn + doneList 
+            => MyDoneList 컴포넌트 분리 후 메모이제이션
+    🎉🎉🎉🎉🎉 지금껏 가장 극적인 조치 효과: 🎉🎉🎉🎉🎉
+    버튼을 눌러 완료된 매치를 보는 동작 한정
+    7.0ms => 0.1ms
+ ### 🚫 조치 5
+    조치 내용: MatchCard 메모이제이션
+    조치 효과: 효과 없음 why? 전체 렌더링 될때 이외에 재랜더링 될 곳이 없음.
+ ### ✅ 조치 6 🎉
+    상황:
+      현재 MyPage로 이동하면 4번의 렌더링이 일어남.
+      1. 라우팅에 따른 전체 렌더링 (이때 myMatchList는 기본값)
+      2. useEffect의 함수에 따라
+        myMatchList를 받아오는 통신이 일어나서 받아오면서 리렌더링
+      3. useEffect의 함수에 따라
+        myMatchList를 정렬해서 sortedList 셋팅에 따른 컴포넌트 전체 리렌더링
+      4. 변경된 sortedList 리렌더링
+
+    조치 내용: MyMatchList를 toolkit에서 정렬해서 받아오기.
+    🎉🎉🎉🎉🎉 지금껏 가장 극적인 조치 효과 2: 🎉🎉🎉🎉🎉
+      4번의 렌더링 => 2번의 렌더링
+      3.6ms => 0ms
+
+ ### 📄 최종: 5.5ms => 2.9ms (평균)
+ ### 📄 특정 인터렉션: 7.0ms => 0.1ms, 3.6ms => 0ms
+            
+
 
 # 리펙토링
 ## ✅  리펙토링 준비
